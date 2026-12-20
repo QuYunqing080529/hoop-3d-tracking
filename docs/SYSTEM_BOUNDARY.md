@@ -72,6 +72,7 @@
 
 ## 5. 相关文件
 
-- 消融数据:`work/G1_rt1/report.md`(AUTO A/B/C)
-- S 运行状态:`work/G1_seal_D/report.md`、`work/G1_seal_D/E1G_S.json`
-- 交付说明:`README.md`;交付副本:`work/G1_deliver/README.md`、`work/G1_deliver/docs/SYSTEM_BOUNDARY.md`
+以下 `work/…` 均为**开发机本地工作区**记录（未随仓库分发）：
+- 消融数据：`work/G1_rt1/report.md`（AUTO A/B/C）
+- S 运行状态：`work/G1_seal_D/report.md`、`work/G1_seal_D/E1G_S.json`
+- 交付说明：`README.md`（本仓库）；开发机另有交付副本 `work/G1_deliver/`。

@@ -7,13 +7,15 @@
 > **交付视频（GitHub Release 附件）**：https://github.com/QuYunqing080529/hoop-3d-tracking/releases/tag/v1.0.0
 > （资产 `demo_deliverable.mp4`，137.4 MB；最终 rt4 版，无片头/字卡，A/B/C/封存 20261213 四段，
 > 1824 帧 / 60.8 s @30fps 960×720。GitHub 普通文件单文件上限 100 MB，故视频以 Release 附件提供。）
-> 仓库：https://github.com/QuYunqing080529/hoop-3d-tracking ；打包交付副本（本地工作区）：`work/G1_deliver/`。
+> 仓库：https://github.com/QuYunqing080529/hoop-3d-tracking
+>
+> 说明：下文出现的 `work/…` 为**开发机本地工作区**（实验记录 / 缓存，未随仓库分发）；本仓库只含 `README.md`、`docs/`、`tools/`、`ros2_ws/src/`。复现只需 `ros2_ws/`（内含 `datasets/`）。
 
 ## 1. 一键启动：online 与 frozen-replay
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-cd /mnt/f/bigtask/ros2_ws
+cd ros2_ws    # 在仓库根目录
 colcon build --packages-select hoop_interfaces hoop_localizer
 source install/setup.bash
 
@@ -21,8 +23,8 @@ source install/setup.bash
 # /camera/depth/image_rect，逐帧真正运行 E1G+OPT3 pipeline
 ros2 launch hoop_localizer online.launch.py \
   segment:=A \
-  bag:=/mnt/c/Users/admin/Downloads/Stream_20261204_234019_315/Stream_20261204_234019_315/recording.mcap
-# segment 可选 A/B/C/S；A/B/C/S 的 MCAP 路径见第 3 节
+  bag:=/path/to/Stream_20261204_234019_315/recording.mcap   # 原始 MCAP 不随仓库分发
+# segment 可选 A/B/C/S；各段 MCAP 文件名见第 3 节（原始数据未随仓库分发）
 # 默认 rate:=0.12（rosbag2 播放倍率，保证低于在线处理速度）；start_delay:=6.0
 
 # 模式 B：frozen-replay —— 读取 datasets/<seg>/results.json 与 confidence.json 快速回放
@@ -93,22 +95,21 @@ E1G 或发布门控，只记录/显示）。
 
 ## 3. 数据获取与缓存
 
-原始 MCAP 位于 Windows 下载目录（只读）：
+原始 MCAP 位于开发机 Windows 下载目录（只读，**未随仓库分发**）。下表给出文件名；种子已随仓库（`ros2_ws/src/hoop_localizer/datasets/<seg>/clicks.json`）：
 
 | 段 | 工况（用户给定） | 帧数 | MCAP | 种子 |
 |---|---|---:|---|---|
-| A `234019_315` | 遮挡 | 194 | `/mnt/c/Users/admin/Downloads/Stream_20261204_234019_315/Stream_20261204_234019_315/recording.mcap` | `data/frames/234019_315/clicks_D.json` |
-| B `233735_531` | 强反光 | 687 | `/mnt/c/Users/admin/Downloads/Stream_20261204_233735_531/Stream_20261204_233735_531/recording.mcap` | `data/frames/233735_531/clicks_E.json` |
-| C `233804_453` | 强反光 + 轻微抖动 | 287 | `/mnt/c/Users/admin/Downloads/Stream_20261204_233804_453/Stream_20261204_233804_453/recording.mcap` | `data/frames/233804_453/clicks_F.json` |
-| S `20261213_134311` | 无困难工况（封存已由用户打开，仅作演示） | 312 | `/mnt/c/Users/admin/Downloads/Stream_20261213_134311_073/Stream_20261213_134311_073/recording.mcap` | `data/frames/20261213_134311/clicks_e1.json` |
-| D `233830_707` | 强抖动（鲁棒性观察，无人工参考标注） | 532 | `/mnt/c/Users/admin/Downloads/Stream_20261204_233830_707/Stream_20261204_233830_707/recording.mcap` | `data/frames/233830_707/clicks_G.json` |
+| A `234019_315` | 遮挡 | 194 | `Stream_20261204_234019_315/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/A/clicks.json` |
+| B `233735_531` | 强反光 | 687 | `Stream_20261204_233735_531/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/B/clicks.json` |
+| C `233804_453` | 强反光 + 轻微抖动 | 287 | `Stream_20261204_233804_453/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/C/clicks.json` |
+| S `20261213_134311` | 无困难工况（封存已由用户打开，仅作演示） | 312 | `Stream_20261213_134311_073/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/S/clicks.json` |
+| D `233830_707` | 强抖动（鲁棒性观察，无人工参考标注） | 532 | `Stream_20261204_233830_707/recording.mcap` | （D 未随仓库） |
 
-- `data/baginfo/*.json`：相机彩色内参 `K/D` 与图像尺寸；深度为 320×240、
+- `ros2_ws/src/hoop_localizer/datasets/<seg>/baginfo.json`：相机彩色内参 `K/D` 与图像尺寸；深度为 320×240、
   与彩色严格 3:1 网格，读数为光轴 Z（验证见 `docs/MEASUREMENTS.md`）。
-- A/B/C 的 gray/depth 缓存：`work/G1_wb/cache/{A,B,C}_{gray,depth}.npy` +
-  `*_meta.json`（由 `work/G1_wb/build_cache.py` 从 MCAP 建立）。
-- S/D 的 gray/depth 缓存：`work/G1_seal_D/cache/{S,D}_{gray,depth}.npy` +
-  `*_meta.json`（由 `work/G1_seal_D/build_cache_seal.py` 从 MCAP 建立）。
+- gray/depth 缓存（**开发机本地，未随仓库**）：`work/G1_wb/cache/{A,B,C}_{gray,depth}.npy`、
+  `work/G1_seal_D/cache/{S,D}_{gray,depth}.npy` 以及 `*_meta.json`；由开发机脚本
+  `work/G1_wb/build_cache.py` / `work/G1_seal_D/build_cache_seal.py` 从 MCAP 建立。
   实建结果：A 194/194、B 687/687、C 287/287、S 312/312、D 532/532 深度匹配。
 - 交付包 `ros2_ws/src/hoop_localizer/datasets/{A,B,C,S}/` 含冻结的
   `results.json`、`confidence.json`、`meta.json`（源时间戳）、`baginfo.json`、
@@ -132,10 +133,10 @@ E1G 或发布门控，只记录/显示）。
 | 圈心偏移 `D_RIM` | **(0.525, 0.150, 0.3505) m** | x=W/2=0.525 为标准几何推定；y=0.150 m 配合圈高实测 1500 mm（卷尺）与板底基准；**z=0.3505 m 实测**（板面法向偏移）；板系 BL 原点、X 右、Y 上、Z 外 |
 | 篮圈等效半径 r | **0.225 m** | 实测篮筐内径为椭圆 **421×470 mm**（卷尺），取等效圆半径 0.225 m 用于投影/评估；圆是近似表示，不声称篮圈为正圆 |
 | 板平面距离交叉检查 | PnP 1.62 m vs LiDAR 1.58–1.59 m（差约 2%） | handoff2 实测；深度语义光轴 Z 拟合残差 1.69 cm vs 斜距 3.10 cm |
-| 相机内参/深度 | `data/baginfo/*.json` | 彩色 960×720；深度 320×240（3:1 网格，米，光轴 Z） |
+| 相机内参/深度 | `ros2_ws/src/hoop_localizer/datasets/<seg>/baginfo.json` | 彩色 960×720；深度 320×240（3:1 网格，米，光轴 Z） |
 
-数值定义在 `tools/t9_tracker.py`（W/H）、`work/G1_c44/c44_common.py` /
-`hoop_localizer/localizer.py`（D_RIM 默认 [0.525, 0.150, 0.3505]）。
+数值定义在 `tools/t9_tracker.py`（W/H）与
+`ros2_ws/src/hoop_localizer/hoop_localizer/localizer.py`（D_RIM 默认 [0.525, 0.150, 0.3505]）。
 
 ## 5. 方案取舍
 
@@ -156,8 +157,8 @@ E1G 或发布门控，只记录/显示）。
   A 与 R3 逐帧零回归。曾用 D0–D6 因果消融定位早期 f178 误接受与后段 f413/f418/f500
   链式影响，随后用 E1（dual-only 需额外留出证据）+ R_geom_peak（`dActP3≥12px` 或
   候选线 `mean_score≥2.0`）形成通用规则；不按段/帧号调参。
-- 验证门/阈值冻结在 `work/G1_E1G_deliverable/rules/`；所有改进均为影子回放，
-  未修改原 `tools/t9_tracker.py`/发布流程。
+- 验证门/阈值的冻结规则在开发机 `work/G1_E1G_deliverable/rules/`（未随仓库）；
+  所有改进均为影子回放，未修改原 `tools/t9_tracker.py`/发布流程。
 
 ## 6. 实验结论
 
@@ -177,20 +178,19 @@ E1G 或发布门控，只记录/显示）。
   主要失败模式，E1G 将漂移段从 64–90px 压至约 19–21px 并恢复 B 达标帧；C 强反光+
   轻微抖动下右侧单边先弱，边门/时序处理使 C 全部 ≤50mm（44/44）且 41/44 ≤5px；
   S 无困难工况在深度不可用情况下仍保持 311/312 可用；D 强抖动只作为鲁棒性风险观察。
-- 逐帧结果与完整报告见 `work/G1_E1G_deliverable/`、`work/G1_BC_edge6/`、
-  `work/G1_rt2/`、`work/G1_rt3/`、`work/G1_rt4/`、`work/G1_seal_D/`。
+- 逐帧结果与完整报告在**开发机工作区** `work/`（`G1_E1G_deliverable`、`G1_BC_edge6`、
+  `G1_rt2`、`G1_rt3`、`G1_rt4`、`G1_seal_D` 等；未随仓库分发）。
 
 ## 7. 演示视频
 - 最终交付录屏：**GitHub Release `v1.0.0` 附件**
   https://github.com/QuYunqing080529/hoop-3d-tracking/releases/tag/v1.0.0
-  （资产直链 https://github.com/QuYunqing080529/hoop-3d-tracking/releases/download/v1.0.0/demo_deliverable.mp4 ；
-  本地原文件 `work/G1_deliver/demo_deliverable.mp4`）
+  （资产直链 https://github.com/QuYunqing080529/hoop-3d-tracking/releases/download/v1.0.0/demo_deliverable.mp4 ）
   - 960×720@30fps，1824 帧/60.8s，无片头/分节字卡，四段直接拼接
   - A 1×（遮挡）→ B 1.5× 慢放（强反光）→ C 1×（强反光+轻微抖动）→ 封存 20261213 1×（无困难工况）
   - 画面仅跟踪框 + 篮筐中心投影点 + 文字；框色按 publish label
     （MEASURED 绿 / DEPTH_CONFLICT_LOCALIZED 橙 / INVALID 红）；
     `board_conf`/`rim_conf` 仅数字显示；无 gold/候选/reloc 框
-- 调试版（含人工参考标注/事件）：`work/G1_rt3/debug/demo_debug.mp4`，不混入交付。
+- 调试版（含人工参考标注/事件）只在开发机 `work/G1_rt3/debug/demo_debug.mp4`（未随仓库），不混入交付。
 
 ## 8. AI 使用记录（一条，已核验）
 见 `docs/AI_USAGE.md`：2026-12-19 使用 AI 协助接入 E1G+OPT3 ROS2 回放节点、
@@ -208,12 +208,12 @@ docs/SYSTEM_BOUNDARY.md           系统边界与自主性（参考库依赖/消
 docs/AI_USAGE.md                  AI 使用与核验记录
 ros2_ws/src/hoop_interfaces/      HoopState/HoopObservation 消息（含 status/conf 字段）
 ros2_ws/src/hoop_localizer/       ROS2 回放节点 + launch + datasets/{A,B,C,S}
-work/G1_deliver/                  打包交付副本（README、视频、ros2_ws 源码、清单）
-work/G1_E1G_deliverable/          E1G 精度冻结（规则/代码快照/结果/清单）
-work/G1_rt4/videos/demo_deliverable.mp4  最终演示录屏
+tools/                            原始 tracker 等工具
 ```
-- 冻结精度基线：`work/G1_E1G_deliverable/manifest.json`（43 文件 SHA256）。
-- 复现 E1G 指标需原始缓存/人工逐帧参考标注与 `work/G1_E1G_deliverable/code/`；
+
+> 开发机工作区 `work/`（约数 GB 的实验记录：逐帧结果、报告、缓存、冻结快照等）**未随仓库分发**。
+- 冻结精度基线（开发机，未随仓库）：`work/G1_E1G_deliverable/manifest.json`（43 文件 SHA256）。
+- 复现 E1G 指标需原始缓存/人工逐帧参考标注与冻结代码（均在开发机 `work/`，未随仓库）；
   ROS 节点回放不需要重新计算，只需要包内 `datasets/`；结果与视频为只读引用。
 - GitHub 仓库：https://github.com/QuYunqing080529/hoop-3d-tracking （main）。
 
@@ -251,10 +251,10 @@ work/G1_rt4/videos/demo_deliverable.mp4  最终演示录屏
 - 视觉引导 depth rim 圆拟合（影子）可用率 A 192/194 / B 687/687 / C 268/287，
   但中心误差中位约 95.6 / 120.4 / 71.7 mm；`center_diff_mm` 中位全帧
   A 87.7 / B 108.7 / C 64.7 mm，good/wrong 分布重叠，无通用一致性阈值；
-  depth FAIL 若用于改状态会大量误伤正常帧。详见 `work/G1_depthcheck/report.md`。
+  depth FAIL 若用于改状态会大量误伤正常帧。详见开发机 `work/G1_depthcheck/report.md`（未随仓库）。
 - 已在 `HoopState` 增加 `visual_status/depth_status/depth_position/center_diff_mm/
   consistency`；replay 读取 `datasets/<seg>/depth_radar.json`，online 从实时深度图
-  计算；仅影子，不改 E1G 规则/阈值/发布。`work/G1_depthcheck/` 保存逐帧结果与报告。
+  计算；仅影子，不改 E1G 规则/阈值/发布。逐帧结果与报告在开发机 `work/G1_depthcheck/`（未随仓库）。
 
 ## 12. G1-conf-gate 置信度门影子诊断（2026-12-20）
 
@@ -270,7 +270,7 @@ work/G1_rt4/videos/demo_deliverable.mp4  最终演示录屏
 - 语义自洽（评审问题 2）：**拆分 visual_conf 与 publishable**：
   - `board_conf/rim_conf` 保留为 raw visual confidence proxy（INVALID 时也可高，例如 A f108 视觉 pose 1.5px 但深度遮挡 INVALID）；
   - `HoopState` 新增 `bool publishable`（当前仅 `status_label==MEASURED` 时为 true）；`publish_confidence` 保持 TRUSTED/TENTATIVE 决策语义；若下游要求 INVALID 置信=0，应使用 `publishable` 派生有效置信而不抹掉 raw visual_conf。
-- 逐帧 OOF/阈值表/报告：`work/G1_conf_gate/`；深度残差弱特征消融 OOF AUC 0.901→0.897，不采用。
+- 逐帧 OOF/阈值表/报告在开发机 `work/G1_conf_gate/`（未随仓库）；深度残差弱特征消融 OOF AUC 0.901→0.897，不采用。
 
 ## 13. 系统边界与自主性
 
