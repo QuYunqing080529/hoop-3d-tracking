@@ -4,10 +4,10 @@
 下的三维位置，并以带时间戳和状态的消息输出；本交付基于冻结的 **E1G + OPT3**
 结果回放，提供可复现的 ROS 2 节点、launch、数据/结果与实验报告。
 
-> 交付视频：`work/G1_deliver/demo_deliverable.mp4`（最终 rt4 版，无片头/字卡，
-> A/B/C/封存 20261213 四段，1824 帧 / 60.8 s @30fps 960×720）。
-> 仓库根目录：`/mnt/f/bigtask`；打包交付副本：`work/G1_deliver/`。
-> 本工作区当前未配置远端 git URL；将本目录推送到远程即可得到代码仓库链接。
+> **交付视频（GitHub Release 附件）**：https://github.com/QuYunqing080529/hoop-3d-tracking/releases/tag/v1.0.0
+> （资产 `demo_deliverable.mp4`，137.4 MB；最终 rt4 版，无片头/字卡，A/B/C/封存 20261213 四段，
+> 1824 帧 / 60.8 s @30fps 960×720。GitHub 普通文件单文件上限 100 MB，故视频以 Release 附件提供。）
+> 仓库：https://github.com/QuYunqing080529/hoop-3d-tracking ；打包交付副本（本地工作区）：`work/G1_deliver/`。
 
 ## 1. 一键启动：online 与 frozen-replay
 
@@ -181,7 +181,10 @@ E1G 或发布门控，只记录/显示）。
   `work/G1_rt2/`、`work/G1_rt3/`、`work/G1_rt4/`、`work/G1_seal_D/`。
 
 ## 7. 演示视频
-- 最终交付录屏：`work/G1_deliver/demo_deliverable.mp4`
+- 最终交付录屏：**GitHub Release `v1.0.0` 附件**
+  https://github.com/QuYunqing080529/hoop-3d-tracking/releases/tag/v1.0.0
+  （资产直链 https://github.com/QuYunqing080529/hoop-3d-tracking/releases/download/v1.0.0/demo_deliverable.mp4 ；
+  本地原文件 `work/G1_deliver/demo_deliverable.mp4`）
   - 960×720@30fps，1824 帧/60.8s，无片头/分节字卡，四段直接拼接
   - A 1×（遮挡）→ B 1.5× 慢放（强反光）→ C 1×（强反光+轻微抖动）→ 封存 20261213 1×（无困难工况）
   - 画面仅跟踪框 + 篮筐中心投影点 + 文字；框色按 publish label
@@ -212,7 +215,7 @@ work/G1_rt4/videos/demo_deliverable.mp4  最终演示录屏
 - 冻结精度基线：`work/G1_E1G_deliverable/manifest.json`（43 文件 SHA256）。
 - 复现 E1G 指标需原始缓存/人工逐帧参考标注与 `work/G1_E1G_deliverable/code/`；
   ROS 节点回放不需要重新计算，只需要包内 `datasets/`；结果与视频为只读引用。
-- 工作区无远端 git；推送前可用 `git init` 后在远程平台创建仓库并把链接补到本行。
+- GitHub 仓库：https://github.com/QuYunqing080529/hoop-3d-tracking （main）。
 
 ## 10. G1-deliver2 核验（identity 外参 + online 节点）
 
