@@ -1,0 +1,30 @@
+{
+  "seg": "C",
+  "frame": 40,
+  "corners": [
+    [
+      174.48,
+      66.25
+    ],
+    [
+      510.46,
+      244.78
+    ],
+    [
+      530.8,
+      471.0
+    ],
+    [
+      115.76,
+      374.5
+    ]
+  ],
+  "visibility": {
+    "TL": "visible",
+    "TR": "visible",
+    "BR": "visible",
+    "BL": "visible"
+  },
+  "source": "human",
+  "origin": "data/labels/C_f0040.json"
+}

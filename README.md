@@ -23,7 +23,7 @@ source install/setup.bash
 # /camera/depth/image_rect，逐帧真正运行 E1G+OPT3 pipeline
 ros2 launch hoop_localizer online.launch.py \
   segment:=A \
-  bag:=/path/to/Stream_20261204_234019_315/recording.mcap   # 原始 MCAP 不随仓库分发
+  bag:=/path/to/A_234019_315_recording.mcap   # 原始 MCAP 下载见 docs/DATA.md（Release v1.0.0 附件）
 # segment 可选 A/B/C/S；各段 MCAP 文件名见第 3 节（原始数据未随仓库分发）
 # 默认 rate:=0.12（rosbag2 播放倍率，保证低于在线处理速度）；start_delay:=6.0
 
@@ -95,15 +95,20 @@ E1G 或发布门控，只记录/显示）。
 
 ## 3. 数据获取与缓存
 
-原始 MCAP 位于开发机 Windows 下载目录（只读，**未随仓库分发**）。下表给出文件名；种子已随仓库（`ros2_ws/src/hoop_localizer/datasets/<seg>/clicks.json`）：
+**原始 MCAP 已公开**：作为 GitHub Release `v1.0.0` 的 Assets 提供
+（https://github.com/QuYunqing080529/hoop-3d-tracking/releases/tag/v1.0.0 ），附件名见下表；
+大小 / SHA256 / 直链见 **`docs/DATA.md`**。**人工逐帧参考标注**（122 帧）随仓库：
+`ros2_ws/src/hoop_localizer/datasets/labels_human/<seg>_f*.json`；
+**一键评估**：`python3 tools/eval_deliverable.py`（定义与期望输出见 `docs/DATA.md`）。
+每段 f0 种子（`clicks.json`，已随仓库）与数据段信息：
 
-| 段 | 工况（用户给定） | 帧数 | MCAP | 种子 |
+| 段 | 工况（用户给定） | 帧数 | MCAP（Release 附件名） | 种子 |
 |---|---|---:|---|---|
-| A `234019_315` | 遮挡 | 194 | `Stream_20261204_234019_315/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/A/clicks.json` |
-| B `233735_531` | 强反光 | 687 | `Stream_20261204_233735_531/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/B/clicks.json` |
-| C `233804_453` | 强反光 + 轻微抖动 | 287 | `Stream_20261204_233804_453/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/C/clicks.json` |
-| S `20261213_134311` | 无困难工况（封存已由用户打开，仅作演示） | 312 | `Stream_20261213_134311_073/recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/S/clicks.json` |
-| D `233830_707` | 强抖动（鲁棒性观察，无人工参考标注） | 532 | `Stream_20261204_233830_707/recording.mcap` | （D 未随仓库） |
+| A `234019_315` | 遮挡 | 194 | `A_234019_315_recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/A/clicks.json` |
+| B `233735_531` | 强反光 | 687 | `B_233735_531_recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/B/clicks.json` |
+| C `233804_453` | 强反光 + 轻微抖动 | 287 | `C_233804_453_recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/C/clicks.json` |
+| S `20261213_134311` | 无困难工况（封存已由用户打开，仅作演示） | 312 | `S_20261213_134311_recording.mcap` | `ros2_ws/src/hoop_localizer/datasets/S/clicks.json` |
+| D `233830_707` | 强抖动（鲁棒性观察，无人工参考标注） | 532 | —（未公开，非精度范围） | （D 未随仓库） |
 
 - `ros2_ws/src/hoop_localizer/datasets/<seg>/baginfo.json`：相机彩色内参 `K/D` 与图像尺寸；深度为 320×240、
   与彩色严格 3:1 网格，读数为光轴 Z（验证见 `docs/MEASUREMENTS.md`）。
@@ -205,16 +210,20 @@ AI 未修改 E1G 精度规则、阈值或封存输入。
 README.md                         本文件
 docs/MEASUREMENTS.md              实物尺寸/测量依据
 docs/SYSTEM_BOUNDARY.md           系统边界与自主性（参考库依赖/消融/新视频边界）
+docs/DATA.md                      数据获取（MCAP 下载 / 参考标注 / 一键评估）
+docs/DATA_SHA256SUMS.txt          MCAP 与 122 帧参考标注的 SHA256
 docs/AI_USAGE.md                  AI 使用与核验记录
 ros2_ws/src/hoop_interfaces/      HoopState/HoopObservation 消息（含 status/conf 字段）
-ros2_ws/src/hoop_localizer/       ROS2 回放节点 + launch + datasets/{A,B,C,S}
+ros2_ws/src/hoop_localizer/       ROS2 节点 + launch + datasets/{A,B,C,S}
+ros2_ws/src/hoop_localizer/datasets/labels_human/  人工逐帧参考标注（122 帧）
+tools/eval_deliverable.py         一键评估脚本（对参考标注复现 E1G 指标）
 tools/                            原始 tracker 等工具
 ```
 
 > 开发机工作区 `work/`（约数 GB 的实验记录：逐帧结果、报告、缓存、冻结快照等）**未随仓库分发**。
 - 冻结精度基线（开发机，未随仓库）：`work/G1_E1G_deliverable/manifest.json`（43 文件 SHA256）。
-- 复现 E1G 指标需原始缓存/人工逐帧参考标注与冻结代码（均在开发机 `work/`，未随仓库）；
-  ROS 节点回放不需要重新计算，只需要包内 `datasets/`；结果与视频为只读引用。
+- **复现 E1G 精度指标**：`python3 tools/eval_deliverable.py`（用仓库内 `datasets/` 结果 + `labels_human` 参考标注）。
+- 复现原始 tracker 全流程所需的缓存/冻结代码在开发机 `work/`（未随仓库）；ROS 节点回放只需包内 `datasets/`。
 - GitHub 仓库：https://github.com/QuYunqing080529/hoop-3d-tracking （main）。
 
 ## 10. G1-deliver2 核验（identity 外参 + online 节点）

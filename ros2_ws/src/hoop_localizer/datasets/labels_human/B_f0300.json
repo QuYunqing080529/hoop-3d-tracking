@@ -1,0 +1,30 @@
+{
+  "seg": "B",
+  "frame": 300,
+  "corners": [
+    [
+      267.72,
+      91.42
+    ],
+    [
+      725.12,
+      125.89
+    ],
+    [
+      714.78,
+      450.43
+    ],
+    [
+      237.05,
+      424.98
+    ]
+  ],
+  "visibility": {
+    "TL": "visible",
+    "TR": "visible",
+    "BR": "visible",
+    "BL": "visible"
+  },
+  "source": "human",
+  "origin": "data/labels/B_f0300.json"
+}
