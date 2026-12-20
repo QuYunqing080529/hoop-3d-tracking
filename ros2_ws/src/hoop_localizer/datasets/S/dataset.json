@@ -1,0 +1,13 @@
+{
+ "segment": "S",
+ "audio_label": "\u65e0\u56f0\u96be\u5de5\u51b5",
+ "bag_id": "20261213_134311",
+ "frames": 312,
+ "bag": "/mnt/c/Users/admin/Downloads/Stream_20261213_134311_073/Stream_20261213_134311_073/recording.mcap",
+ "clicks": "/mnt/f/bigtask/ros2_ws/src/hoop_localizer/datasets/S/clicks.json",
+ "condition": "no-difficulty (sealed 20261213 opened by user for demonstration; not independent validation)",
+ "algorithm": "E1G (frozen)",
+ "result_source": "work/G1_seal_D/E1G_S.json",
+ "confidence_source": "work/G1_rt4/confidence_S.json",
+ "stamp_source": "work/G1_seal_D/cache/S_meta.json"
+}

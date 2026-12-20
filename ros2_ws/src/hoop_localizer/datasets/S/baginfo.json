@@ -1,0 +1,52 @@
+{
+  "bag": "/mnt/c/Users/admin/Downloads/Stream_20261213_134311_073/Stream_20261213_134311_073/recording.mcap",
+  "bag_name": "Stream_20261213_134311_073",
+  "color": {
+    "topic": "/camera/color/camera_info",
+    "K": [
+      663.0366821289062,
+      0.0,
+      480.5828552246094,
+      0.0,
+      663.0366821289062,
+      363.7263488769531,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "D": [],
+    "distortion_model": "",
+    "width": 960,
+    "height": 720,
+    "stamp": {
+      "sec": 152197,
+      "nanosec": 189876208,
+      "text": "152197.189876208"
+    },
+    "frame_id": "camera_color_optical_frame"
+  },
+  "depth": {
+    "topic": "/camera/depth/camera_info",
+    "K": [
+      221.01222229003906,
+      0.0,
+      160.19427490234375,
+      0.0,
+      221.01222229003906,
+      121.24211883544922,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "D": [],
+    "distortion_model": "",
+    "width": 320,
+    "height": 240,
+    "stamp": {
+      "sec": 152197,
+      "nanosec": 189876208,
+      "text": "152197.189876208"
+    },
+    "frame_id": "camera_depth_optical_frame"
+  }
+}

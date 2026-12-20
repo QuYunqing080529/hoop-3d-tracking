@@ -1,0 +1,13 @@
+{
+ "segment": "A",
+ "audio_label": "\u906e\u6321",
+ "bag_id": "234019_315",
+ "frames": 194,
+ "bag": "/mnt/c/Users/admin/Downloads/Stream_20261204_234019_315/Stream_20261204_234019_315/recording.mcap",
+ "clicks": "/mnt/f/bigtask/ros2_ws/src/hoop_localizer/datasets/A/clicks.json",
+ "condition": "occlusion (per user task condition table)",
+ "algorithm": "E1G + OPT3 (E1G-identical output)",
+ "result_source": "work/G1_rt3/OPT3_clean_A.json",
+ "confidence_source": "work/G1_rt4/confidence_A.json",
+ "stamp_source": "work/G1_wb/cache/A_meta.json"
+}

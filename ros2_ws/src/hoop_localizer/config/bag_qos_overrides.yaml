@@ -1,0 +1,10 @@
+/camera/color/image/compressed:
+  reliability: reliable
+  history: keep_last
+  depth: 2000
+  durability: volatile
+/camera/depth/image_rect:
+  reliability: reliable
+  history: keep_last
+  depth: 2000
+  durability: volatile

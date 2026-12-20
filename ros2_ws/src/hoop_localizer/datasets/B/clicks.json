@@ -1,0 +1,50 @@
+{
+  "frame": "f0000",
+  "order": [
+    "top",
+    "top",
+    "right",
+    "right",
+    "bottom",
+    "bottom",
+    "left",
+    "left"
+  ],
+  "points": [
+    [
+      525,
+      175
+    ],
+    [
+      778,
+      17
+    ],
+    [
+      810,
+      35
+    ],
+    [
+      811,
+      267
+    ],
+    [
+      510,
+      425
+    ],
+    [
+      785,
+      437
+    ],
+    [
+      509,
+      206
+    ],
+    [
+      505,
+      334
+    ]
+  ],
+  "source": "manual",
+  "scale": 1.0,
+  "reference": "outer+sleeve"
+}
