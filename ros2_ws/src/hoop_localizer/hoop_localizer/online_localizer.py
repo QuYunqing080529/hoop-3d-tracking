@@ -234,6 +234,7 @@ class OnlineLocalizer(Node):
         state.reason = int(reason); state.reason_detail = reason_text or publish_label
         state.status_label = status_label; state.publish_label = publish_label
         state.publish_confidence = publish_conf
+        state.publishable = bool(status_label == "MEASURED")
         state.board_conf = float(conf["board_conf"]); state.rim_conf = float(conf["rim_conf"])
         state.algorithm = "E1G+OPT3"
         # --- depth radar shadow dual-status fields (live depth image + final row) ---
